@@ -31,6 +31,15 @@
   .sched-row span{flex:0 0 48px;background:var(--navy);color:var(--gold);font-weight:800;font-size:13px;text-align:center;padding:6px 0;border-radius:6px}
   .sched-row strong{color:var(--navy)}
   .sched-f{font-size:13px;color:var(--text-muted);text-align:center;margin-top:6px}
+  .subscribe-page img.sp-logo{height:64px;margin:0 auto 18px}
+  .subscribe-page h1{font-size:30px}
+  .preview{margin:26px auto 0;max-width:400px;text-align:left;background:#f5f7fb;border:1px solid #e5e9ef;border-radius:12px;padding:16px 18px}
+  .preview-h{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+  .preview ul{list-style:none;margin:0;padding:0}
+  .preview li{font-size:15px;color:var(--text-muted);line-height:1.45;margin-bottom:8px}
+  .preview li b{color:var(--navy);display:inline-block;min-width:66px}
+  .preview-f{font-size:13px;color:var(--text-muted);margin-top:6px}
+  @media (max-width:480px){.subscribe-page h1{font-size:25px}.subscribe-page img.sp-logo{height:52px}}
   </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G9C987FXWJ"></script>
@@ -68,19 +77,37 @@ src="https://www.facebook.com/tr?id=1689246706183877&amp;ev=PageView&amp;noscrip
 </head>
 <body>
   <div class="subscribe-page">
-    <img src="/images/rocdigestwhitetagline.png" alt="The ROC Digest">
-    <h1>Rochester's Free Insider Newsletter</h1>
-    <p class="subtitle"><strong>Events. Restaurants. Hidden gems. Things to do.</strong><br>Free, 3 mornings a week. Sign up and get the <strong>free Rochester Activities Guide</strong> in your inbox right away.</p>
+    <img src="/images/rocdigestwhitetagline.png" alt="The ROC Digest" class="sp-logo">
+    <h1>Never miss what's happening in Rochester.</h1>
+    <p class="subtitle">Holiday lights, tree lightings, new restaurants and the best things to do this weekend. <strong>Free, 3 mornings a week.</strong></p>
     <div id="sub-form" style="max-width:420px;margin:0 auto;">
       <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="fdc4ab16-7e85-4c5e-8dea-658a3f2d7c5c"></script>
     </div>
-    <p class="trust">Free. No spam. Unsubscribe anytime.</p>
+    <!-- ROC:READERS start (update weekly with Beehiiv count, rounded down) -->
+    <p class="trust">Join 45+ Rochester locals. Free. Unsubscribe anytime.</p>
+    <!-- ROC:READERS end -->
+    <!-- ROC:PREVIEW start (refresh weekly: 4 real, dated picks from this week's issue) -->
+    <div class="preview">
+      <p class="preview-h">In this week's issue</p>
+      <ul>
+        <li><b>Fri 12/4</b> Genesee Keg Tree Lighting, countdown at 7</li>
+        <li><b>Fri 12/4</b> West Wind Farm Festival of Lights opens</li>
+        <li><b>Sat 12/5</b> Liberty Pole Lighting + parade, 5 PM</li>
+        <li><b>Sun 12/6</b> Holidays at the Market, 8 AM to 2 PM</li>
+      </ul>
+      <p class="preview-f">Plus 15 more picks, and the free Rochester Activities Guide the minute you sign up.</p>
+    </div>
+    <!-- ROC:PREVIEW end -->
     <div class="sched">
       <p class="sched-h">What lands in your inbox</p>
       <div class="sched-row"><span>Mon</span><div><strong>The Week Ahead</strong><br>Everything worth doing in Rochester this week.</div></div>
       <div class="sched-row"><span>Wed</span><div><strong>Midweek Mix</strong><br>New restaurants, local news and reader questions answered.</div></div>
       <div class="sched-row"><span>Fri</span><div><strong>Weekend Guide</strong><br>The best things to do Friday through Sunday.</div></div>
       <p class="sched-f">8 AM, 5-minute read. No politics, no crime.</p>
+    </div>
+    <p class="sched-h" style="margin-top:28px">Get this week's issue free</p>
+    <div style="max-width:420px;margin:0 auto;">
+      <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="fdc4ab16-7e85-4c5e-8dea-658a3f2d7c5c"></script>
     </div>
   </div>
 </body>
