@@ -466,3 +466,10 @@ iframe[src*="subscribe-forms.beehiiv.com"] {
 .header-logo:hover { text-decoration: none; }
 .footer-logo-text { color: #fff; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; display: inline-block; }
 .footer-logo-text .logo-roc { color: #e8b931; }
+
+/* Simple data tables (ice-skating price table) */
+.table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table-wrap th, .table-wrap td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e3e8ef; vertical-align: top; }
+.table-wrap th { background: var(--navy); color: #fff; font-weight: 700; }
+.table-wrap tr:nth-child(even) td { background: #f5f7fa; }
