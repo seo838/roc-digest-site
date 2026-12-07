@@ -473,3 +473,5 @@ iframe[src*="subscribe-forms.beehiiv.com"] {
 .table-wrap th, .table-wrap td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e3e8ef; vertical-align: top; }
 .table-wrap th { background: var(--navy); color: #fff; font-weight: 700; }
 .table-wrap tr:nth-child(even) td { background: #f5f7fa; }
+.event-card p.local-take { margin-top: 10px; padding: 10px 12px; background: var(--light); border-left: 3px solid var(--gold); border-radius: 6px; color: var(--text); }
+.event-card p.local-take strong { color: var(--navy); }
