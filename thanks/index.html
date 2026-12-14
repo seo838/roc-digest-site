@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanks for the feedback | The ROC Digest</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Thanks for rating today's ROC Digest.">
+  <link rel="icon" type="image/png" href="/images/rdmonogram.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy: #1a3a5c; --gold: #e8b931; --text-muted: #5a6577; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, system-ui, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #fff; padding: 40px 24px; }
+    .wrap { text-align: center; max-width: 480px; width: 100%; }
+    .wrap img { height: 90px; margin: 0 auto 28px; }
+    h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 12px; line-height: 1.2; }
+    .sub { font-size: 17px; color: var(--text-muted); margin-bottom: 28px; line-height: 1.6; }
+    .box { border-top: 1px solid #e5e9ef; padding-top: 24px; }
+    .box h2 { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .box p { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+    .topics { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .topics button { font: inherit; font-size: 15px; font-weight: 700; color: var(--navy); background: #f3f6fa; border: 2px solid #dbe3ec; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+    .topics button.on { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+    .done { display: none; margin-top: 16px; font-size: 15px; font-weight: 700; color: var(--navy); }
+    .more { margin-top: 26px; font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+    .more a, .links a { color: var(--navy); font-weight: 700; }
+    .links { margin-top: 26px; font-size: 15px; line-height: 2; }
+    @media (max-width: 480px) { h1 { font-size: 25px; } .wrap img { height: 72px; } }
+  </style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G9C987FXWJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G9C987FXWJ');
+  (function(){
+    var q = new URLSearchParams(location.search);
+    var r = (q.get('r') || '').toLowerCase();
+    if (['great','ok','meh'].indexOf(r) > -1) {
+      gtag('event', 'issue_rating', { rating: r, issue: q.get('utm_campaign') || q.get('issue') || 'unknown' });
+    }
+  })();
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1689246706183877');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1689246706183877&amp;ev=PageView&amp;noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+  <div class="wrap">
+    <a href="/"><img src="/images/rocdigestwhitetagline.png" alt="The ROC Digest"></a>
+    <h1 id="h">Thanks for the feedback.</h1>
+    <p class="sub" id="s">Every vote helps us make the next issue better.</p>
+    <div class="box">
+      <h2>What do you want more of?</h2>
+      <p>Tap anything that fits. It takes two seconds.</p>
+      <div class="topics" id="topics">
+        <button type="button" data-t="food">New restaurants &amp; food</button>
+        <button type="button" data-t="events">Events &amp; things to do</button>
+        <button type="button" data-t="hidden_gems">Hidden gems &amp; day trips</button>
+        <button type="button" data-t="family">Family &amp; kids</button>
+        <button type="button" data-t="free_deals">Free stuff &amp; deals</button>
+        <button type="button" data-t="local_news">Local news</button>
+        <button type="button" data-t="nightlife">Bars &amp; nightlife</button>
+        <button type="button" data-t="local_pros">Trusted local businesses</button>
+      </div>
+      <p class="done" id="done">Got it. We'll work more of that in.</p>
+    </div>
+    <p class="more">Something else you'd like to see, or an event we missed? Email <a href="mailto:tips@rocdigest.com?subject=ROC%20Digest%20feedback">tips@rocdigest.com</a> or just reply to any issue. We read every one.</p>
+    <p class="links"><a href="/this-weekend/">This weekend</a> &middot; <a href="/holiday-events/">Holiday events</a> &middot; <a href="/new-restaurants/">New restaurants</a> &middot; <a href="/giveaway/">$100 Wegmans giveaway</a></p>
+  </div>
+<script>
+  (function(){
+    var r = (new URLSearchParams(location.search).get('r') || '').toLowerCase();
+    var copy = {
+      great: ['Thanks! Glad you liked it.', 'Tell us what to keep coming, and we will.'],
+      ok: ['Thanks for the honest answer.', 'Help us make the next one better: what do you want more of?'],
+      meh: ['Thanks for telling us.', "We'd rather fix it than guess. What would make it worth your time?"]
+    };
+    if (copy[r]) { document.getElementById('h').textContent = copy[r][0]; document.getElementById('s').textContent = copy[r][1]; }
+    var picked = {};
+    document.getElementById('topics').addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      var t = b.getAttribute('data-t'); if (picked[t]) return;
+      picked[t] = 1; b.classList.add('on');
+      if (window.gtag) gtag('event', 'more_of', { topic: t, rating: r || 'none' });
+      document.getElementById('done').style.display = 'block';
+    });
+  })();
+</script>
+</body>
+</html>
