@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Rochester Maps to Embed on Your Site | The ROC Digest</title>
+  <meta name="description" content="Free interactive maps of Rochester Christmas lights and farmers markets. Copy the embed code for your neighborhood, realtor or blog site. Just keep the credit line.">
+  <meta property="og:title" content="Free Rochester Maps to Embed on Your Site | The ROC Digest">
+  <meta property="og:description" content="Free interactive maps of Rochester Christmas lights and farmers markets. Copy the embed code for your neighborhood, realtor or blog site. Just keep the credit line.">
+  <meta property="og:image" content="/images/rocbanner.png">
+  <meta property="og:url" content="https://rocdigest.com/maps/">
+  <link rel="canonical" href="https://rocdigest.com/maps/">
+  <link rel="icon" type="image/png" href="/images/rdmonogram.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G9C987FXWJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G9C987FXWJ');
+  // Newsletter signup: Beehiiv embed posts "beehiiv:submitted" to the parent page
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://subscribe-forms.beehiiv.com') return;
+    var d = e.data || {};
+    if (d.type === 'beehiiv:submitted') {
+      gtag('event', 'sign_up', { method: 'beehiiv_newsletter', page_path: location.pathname });
+      if (location.pathname.indexOf('/welcome') !== 0) { setTimeout(function(){ window.location.href = '/welcome/'; }, 400); }
+    }
+  });
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1689246706183877');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1689246706183877&amp;ev=PageView&amp;noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I put these maps on my website for free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Neighborhood groups, realtors, schools, bloggers and local businesses can embed any map on this page for free. Just keep the \"Map by The ROC Digest\" credit line that comes with the embed code."}},{"@type":"Question","name":"Will the map on my site stay up to date?","acceptedAnswer":{"@type":"Answer","text":"Yes. The map loads from rocdigest.com, so when we update a guide and its map, the version on your site updates too. You never need to re-copy the code."}},{"@type":"Question","name":"How do I add the map to WordPress?","acceptedAnswer":{"@type":"Answer","text":"Add a \"Custom HTML\" block where you want the map, paste the embed code, and update the page. Squarespace (Code block), Wix (Embed HTML) and Google Sites (Embed) work the same way."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="header-logo"><span class="logo-text">The <span class="logo-roc">ROC</span> Digest</span></a>
+    <button class="mobile-toggle" onclick="document.querySelector('.header-nav').classList.toggle('open')">&#9776;</button>
+    <nav class="header-nav">
+      <a href="/this-weekend/">This Weekend</a>
+      <a href="/holiday-events/">Holiday Events</a>
+      <a href="/best-restaurants/">Restaurants</a>
+      <a href="/kids/">Kids &amp; Family</a>
+      <a href="/free-things-to-do/">Free Stuff</a>
+      <a href="/subscribe/" class="btn-subscribe">Subscribe Free</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-header">
+  <h1>Free Rochester Maps to Embed on Your Site</h1>
+  <p>Interactive maps of Rochester Christmas lights and farmers markets. Free to use on any site, just keep the credit line.</p>
+</div>
+
+<div class="container">
+  <div class="content">
+    <p class="page-updated">Last updated: December 11, 2026</p>
+
+<p>Run a neighborhood group, a realtor site, a school newsletter or a local blog? Grab one of our free interactive maps and drop it on your page. Each map pulls from our guides, so readers can tap a pin and see the address, a quick note and a link to the full details.</p>
+
+<p><strong>Free to use on any site, just keep the credit line.</strong> Copy the code under a map, paste it into your page's HTML (or an "embed" / "custom HTML" block in WordPress, Squarespace, Wix or Google Sites), and you're done. Because the map loads from rocdigest.com, any update we make shows up on your site automatically.</p>
+
+<h2>Rochester Christmas Lights Map</h2>
+
+<p>Every light show from our <a href="/christmas-lights/">Rochester Christmas lights guide</a> and our <a href="/drive-thru-christmas-lights/">drive-thru Christmas lights near Rochester</a> roundup: the big drive-thrus, free walk-through displays, the <a href="/lamberton-conservatory-holiday-show/">Lamberton Conservatory holiday show</a> and the synced-to-music neighborhood houses. Use the "+ Day trips" button to zoom out to Syracuse, Buffalo and Niagara Falls.</p>
+
+<div class="roc-embed-preview" style="margin:16px 0">
+<iframe src="/maps/christmas-lights/" width="100%" height="450" style="border:0;border-radius:8px" loading="lazy" title="Rochester Christmas Lights Map"></iframe>
+</div>
+
+<p><strong>Embed code:</strong></p>
+<textarea id="embed-xmas" readonly rows="5" style="width:100%;box-sizing:border-box;font-family:Menlo,Consolas,monospace;font-size:13px;padding:10px;border:1px solid #cfd8e3;border-radius:8px;background:#f7f9fc;resize:vertical" onclick="this.select()">&lt;iframe src="https://rocdigest.com/maps/christmas-lights/" width="100%" height="450" style="border:0" loading="lazy" title="Rochester Christmas Lights Map"&gt;&lt;/iframe&gt;&lt;p style="font-size:13px"&gt;Map by &lt;a href="https://rocdigest.com/christmas-lights/"&gt;The ROC Digest Rochester Christmas lights guide&lt;/a&gt;&lt;/p&gt;</textarea>
+<p><button type="button" class="roc-copy" data-target="embed-xmas" style="background:#1a3a5c;color:#fff;border:0;border-radius:6px;padding:10px 18px;font-weight:600;font-size:15px;cursor:pointer">Copy embed code</button></p>
+
+<div class="signup-box-inline">
+  <h3>Get Rochester's best stuff in your inbox.</h3>
+  <p>New light shows, events, food and things to do. Free. 3x/week. No spam.</p>
+  <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="fdc4ab16-7e85-4c5e-8dea-658a3f2d7c5c"></script>
+</div>
+
+<h2>Rochester Farmers Markets Map</h2>
+
+<p>The Rochester Public Market plus the neighborhood and suburban markets from our <a href="/farmers-markets/">Rochester farmers markets guide</a>, with each market's location and season. A nice fit for "living in Rochester" pages, relocation guides and neighborhood sites. Looking for more to do nearby? See our <a href="/festivals/">festivals and markets</a> list and <a href="/free-things-to-do/">free things to do in Rochester</a>.</p>
+
+<div class="roc-embed-preview" style="margin:16px 0">
+<iframe src="/maps/farmers-markets/" width="100%" height="450" style="border:0;border-radius:8px" loading="lazy" title="Rochester Farmers Markets Map"></iframe>
+</div>
+
+<p><strong>Embed code:</strong></p>
+<textarea id="embed-markets" readonly rows="5" style="width:100%;box-sizing:border-box;font-family:Menlo,Consolas,monospace;font-size:13px;padding:10px;border:1px solid #cfd8e3;border-radius:8px;background:#f7f9fc;resize:vertical" onclick="this.select()">&lt;iframe src="https://rocdigest.com/maps/farmers-markets/" width="100%" height="450" style="border:0" loading="lazy" title="Rochester Farmers Markets Map"&gt;&lt;/iframe&gt;&lt;p style="font-size:13px"&gt;Map by &lt;a href="https://rocdigest.com/farmers-markets/"&gt;The ROC Digest Rochester farmers markets guide&lt;/a&gt;&lt;/p&gt;</textarea>
+<p><button type="button" class="roc-copy" data-target="embed-markets" style="background:#1a3a5c;color:#fff;border:0;border-radius:6px;padding:10px 18px;font-weight:600;font-size:15px;cursor:pointer">Copy embed code</button></p>
+
+<h2>How to Use the Maps</h2>
+<ul>
+<li><strong>Keep the credit line.</strong> The small "Map by The ROC Digest" link under the map is the only thing we ask for.</li>
+<li><strong>Change the height if you want.</strong> Swap <code>height="450"</code> for any number. The map works at full width on desktop and on phones.</li>
+<li><strong>No account, no fee, no tracking code.</strong> It's a plain iframe.</li>
+<li><strong>Want a map we don't have yet?</strong> Email <a href="mailto:hello@rocdigest.com">hello@rocdigest.com</a> and tell us what your readers would use.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq-item"><h3>Can I put these maps on my website for free?</h3><p>Yes. Neighborhood groups, realtors, schools, bloggers and local businesses can embed any map on this page for free. Just keep the "Map by The ROC Digest" credit line that comes with the embed code.</p></div>
+
+<div class="faq-item"><h3>Will the map on my site stay up to date?</h3><p>Yes. The map loads from rocdigest.com, so when we update a guide and its map, the version on your site updates too. You never need to re-copy the code.</p></div>
+
+<div class="faq-item"><h3>How do I add the map to WordPress?</h3><p>Add a "Custom HTML" block where you want the map, paste the embed code, and update the page. Squarespace (Code block), Wix (Embed HTML) and Google Sites (Embed) work the same way.</p></div>
+
+<p>Planning a weekend? See <a href="/this-weekend/">things to do in Rochester this weekend</a>, <a href="/things-to-do/">things to do in Rochester</a>, <a href="/holiday-events/">holiday events</a> and <a href="/kids/">kids and family ideas</a>.</p>
+
+<script>
+document.querySelectorAll('.roc-copy').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-target'));
+    var done = function(){ var o = b.textContent; b.textContent = 'Copied!'; setTimeout(function(){ b.textContent = o; }, 2000); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t.value).then(done, function(){ t.select(); document.execCommand('copy'); done(); }); }
+    else { t.select(); document.execCommand('copy'); done(); }
+    if (window.gtag) gtag('event', 'embed_code_copy', { map: b.getAttribute('data-target') });
+  });
+});
+</script>
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-text footer-logo-text">The <span class="logo-roc">ROC</span> Digest</span>
+      <p>Rochester's free insider newsletter. Events, restaurants, hidden gems, and things to do. Delivered 3x/week.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="/this-weekend/">This Weekend</a>
+      <a href="/holiday-events/">Holiday Events</a><a href="/drive-thru-christmas-lights/">Drive-Thru Lights</a><a href="/lamberton-conservatory-holiday-show/">Lamberton Holiday Show</a><a href="/hanukkah/">Hanukkah</a>
+      <a href="/december/">December in Rochester</a>
+      <a href="/ice-skating/">Ice Skating</a>
+      <a href="/new-years-eve/">New Year's Eve</a>
+      <a href="/christmas-lights/">Christmas Lights</a>
+      <a href="/best-restaurants/">Restaurants</a>
+      <a href="/best-pizza/">Best Pizza</a>
+      <a href="/best-brunch/">Best Brunch</a>
+      <a href="/kids/">Kids & Family</a>
+    </div>
+    <div class="footer-col">
+      <h4>Discover</h4><a href="/things-to-do/">Things to Do</a><a href="/indoor-activities/">Indoor Activities</a><a href="/day-trips/">Day Trips</a><a href="/pittsford/">Pittsford Guide</a><a href="/winter-parking/">Winter Parking Rules</a>
+      <a href="/free-things-to-do/">Free Things to Do</a>
+      <a href="/hidden-gems/">Hidden Gems</a>
+      <a href="/new-restaurants/">New Openings</a><a href="/garbage-plates/">Garbage Plates</a><a href="/best-coffee/">Best Coffee</a><a href="/best-wings/">Best Wings</a><a href="/bars-breweries/">Bars + Breweries</a><a href="/best-italian/">Best Italian</a><a href="/best-plumbers/">Best Plumbers</a><a href="/best-hvac/">Best HVAC</a>
+      <a href="/festivals/">Festivals & Markets</a>
+      <a href="/top-businesses/">Top Businesses</a>
+      <a href="/nonprofits/">Nonprofits</a>
+    </div>
+    <div class="footer-col">
+      <h4>ROC Digest</h4>
+      <a href="/subscribe/">Subscribe Free</a>
+      <a href="/about/">About</a>
+      <a href="/how-we-pick/">How We Pick</a>
+      <a href="/advertise/">Advertise</a>
+      <a href="mailto:tips@rocdigest.com">Submit a Tip</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 The ROC Digest. All rights reserved.</span>
+    <span>Rochester, NY</span>
+  </div>
+</footer>
+<!-- ROC slide-in signup -->
+<div id="roc-slide" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:520px;margin:0 auto;background:#1a3a5c;color:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:16px 44px 16px 18px;font-family:Inter,system-ui,sans-serif">
+  <button id="roc-slide-x" aria-label="Close" style="position:absolute;top:8px;right:10px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1">&times;</button>
+  <div style="font-weight:800;font-size:16px;margin-bottom:4px">Never miss what's happening in Rochester</div>
+  <div style="font-size:14px;opacity:.9;margin-bottom:10px">Events, holiday lights, new restaurants. Free, Mon/Wed/Fri at 8 AM.</div>
+  <a href="/subscribe/?utm_source=rocdigest&utm_medium=slidein" style="display:inline-block;background:#e8b931;color:#1a3a5c;font-weight:800;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:15px">Get it free</a>
+</div>
+<script>
+(function(){
+  try{
+    if (/bhv_[^=]*_subscribed=/.test(document.cookie)) return;
+    if (localStorage.getItem('rocSlideClosed') && Date.now()-localStorage.getItem('rocSlideClosed') < 7*864e5) return;
+  }catch(e){}
+  var shown=false, el=document.getElementById('roc-slide');
+  function show(){ if(shown) return; shown=true; el.style.display='block'; if(window.gtag) gtag('event','slidein_shown'); }
+  setTimeout(show, 20000);
+  window.addEventListener('scroll', function(){ if((window.scrollY+innerHeight)/document.body.scrollHeight>0.5) show(); }, {passive:true});
+  document.getElementById('roc-slide-x').onclick=function(){ el.style.display='none'; try{localStorage.setItem('rocSlideClosed',Date.now())}catch(e){} };
+})();
+</script>
+</body>
+</html>
