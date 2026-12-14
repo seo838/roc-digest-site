@@ -475,3 +475,10 @@ iframe[src*="subscribe-forms.beehiiv.com"] {
 .table-wrap tr:nth-child(even) td { background: #f5f7fa; }
 .event-card p.local-take { margin-top: 10px; padding: 10px 12px; background: var(--light); border-left: 3px solid var(--gold); border-radius: 6px; color: var(--text); }
 .event-card p.local-take strong { color: var(--navy); }
+
+/* Our Experience + Top 5 format (Dec 13 2026) */
+.our-experience { background: var(--light); border: 2px solid var(--gold); border-radius: 10px; padding: 18px 22px; margin: 24px 0; }
+.our-experience h2 { margin-top: 0; }
+.our-experience .exp-biz { font-weight: 700; color: var(--navy); }
+.exp-placeholder { background: #fff3cd; border: 1px dashed #c9a227; padding: 10px 12px; border-radius: 6px; font-style: italic; }
+.others-list li { margin-bottom: 10px; }
