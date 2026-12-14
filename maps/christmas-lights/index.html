@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rochester Christmas Lights Map 2026 | The ROC Digest</title>
+<meta name="description" content="Interactive map of Rochester, NY Christmas light shows, drive-thrus and neighborhood displays from The ROC Digest.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
+html,body{height:100%;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2937;background:#e8eef4}
+#map{position:absolute;top:0;left:0;right:0;bottom:30px}
+.roc-credit{position:absolute;left:0;right:0;bottom:0;height:30px;line-height:30px;background:#1a3a5c;color:#fff;font-size:12.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;box-sizing:border-box;z-index:1000}
+.roc-credit a{color:#fff;text-decoration:none}
+.roc-credit a b{color:#e8b931}
+.roc-credit a:hover{text-decoration:underline}
+.roc-box{background:#fff;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.3);padding:8px 10px;font-size:12px;line-height:1.5}
+.roc-box h1{font-size:13px;margin:0 0 4px;color:#1a3a5c}
+.roc-legend span{display:block;white-space:nowrap}
+.roc-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.roc-views{margin-top:6px;display:flex;gap:4px}
+.roc-views button{flex:1;font:inherit;font-size:11.5px;border:1px solid #1a3a5c;background:#fff;color:#1a3a5c;border-radius:5px;padding:3px 6px;cursor:pointer}
+.roc-views button.on{background:#1a3a5c;color:#fff}
+.roc-toggle{display:none}
+body.pop .roc-legend{visibility:hidden}
+.leaflet-popup-content{margin:10px 12px;font-size:13px;line-height:1.45}
+.leaflet-popup-content h3{margin:0 0 3px;font-size:14.5px;color:#1a3a5c}
+.leaflet-popup-content .addr{color:#4b5563;font-size:12px;margin:0 0 6px}
+.leaflet-popup-content p{margin:0 0 6px}
+.leaflet-popup-content .approx{font-size:11px;color:#6b7280;font-style:italic}
+.leaflet-popup-content a.guide{display:inline-block;margin-top:2px;color:#1a3a5c;font-weight:600}
+@media (max-width:480px){
+  .roc-box{padding:6px 8px;font-size:11.5px}
+  .roc-legend .roc-items{display:none}
+  .roc-legend.open .roc-items{display:block}
+  .roc-toggle{display:inline-block;font:inherit;font-size:11px;border:0;background:none;color:#1a3a5c;text-decoration:underline;padding:0;margin-left:6px;cursor:pointer}
+  .roc-credit{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div id="map" role="region" aria-label="Rochester Christmas Lights 2026 map"></div>
+<div class="roc-credit"><a href="https://rocdigest.com/?utm_source=embed&amp;utm_medium=map" target="_blank">Map by <b>The ROC Digest</b> - Rochester's free weekly guide</a></div>
+<script>
+(function(){
+var CATS={"drive":{"label":"Drive-thru shows","color":"#c62828"},"walk":{"label":"Walk-through &amp; indoor","color":"#2e7d32"},"house":{"label":"Neighborhood displays","color":"#e8b931"}};
+var PTS=[{"c":"drive","l":1,"n":"West Wind Farm Festival of Lights","a":"928 Manitou Rd, Hilton","t":"Drive-thru on the Blue Barn Cidery campus (formerly ROC Lights at Victor Hills). Select nights through Dec 23, timed tickets, $20-55 per vehicle.","g":"https://rocdigest.com/drive-thru-christmas-lights/","ll":[43.2721,-77.7489],"s":0},{"c":"drive","l":1,"n":"Bailey Road Drive-Thru Lights","a":"56 Bailey Rd, Hilton","t":"Family-run drive-thru packed with vintage blow molds. Nightly, about 5:30-8 PM, through Christmas. Bring cash for the per-carload donation.","g":"https://rocdigest.com/drive-thru-christmas-lights/","ll":[43.25505,-77.75916],"s":0},{"c":"drive","l":1,"n":"Pete's Christmas Lights","a":"1028 Bay Rd, Webster","t":"Free drive-thru loop with 95,000+ lights synced to 97.3 FM. Enter from the driveway just north of the Sunoco at Bay and Ridge, not the Google pin.","g":"https://rocdigest.com/drive-thru-christmas-lights/","ll":[43.20901,-77.51037],"s":0},{"c":"drive","l":0,"n":"Wegmans Lights on the Lake","a":"106 Lake Dr, Liverpool (Onondaga Lake Park)","t":"Two-mile drive-thru with 600,000+ lights. Nightly 5-10 PM through Jan 4, 2027. $10 per car Mon-Thu, $20 Fri-Sun.","g":"https://rocdigest.com/drive-thru-christmas-lights/","ll":[43.09975,-76.2069],"s":0},{"c":"drive","l":0,"n":"Fairgrounds Festival of Lights","a":"Erie County Fairgrounds, 5600 McKinley Pkwy, Hamburg","t":"Western New York's biggest light show. Select nights through Dec 30, $22-45 per standard carload.","g":"https://rocdigest.com/drive-thru-christmas-lights/","ll":[42.7382,-78.81828],"s":0},{"c":"drive","l":0,"n":"Niagara Falls Winter Festival of Lights","a":"Niagara Parkway, Niagara Falls, Ontario","t":"Free. 75+ displays and about 3 million lights, nightly 5 PM to midnight through Jan 10, 2027. Pin is the Queen Victoria Park festival hub. Bring your passport.","g":"https://rocdigest.com/drive-thru-christmas-lights/","ll":[43.07929,-79.07964],"s":0},{"c":"walk","l":1,"n":"Roc Holiday Village","a":"353 Court St, Rochester (MLK Jr. Memorial Park)","t":"Free lit-up winter village downtown with free skating, Santa's Workshop and fire pits. Wed-Sun, Dec 9-13 and 16-20.","g":"https://rocdigest.com/christmas-lights/","ll":[43.15451,-77.60175],"s":0},{"c":"walk","l":1,"n":"Genesee Keg Tree","a":"25 Cataract St, Rochester (Genesee Brew House)","t":"A three-story tree built from 650+ empty kegs and 3,200+ LED lights, synced to holiday music. Free, lit nightly through the season.","g":"https://rocdigest.com/christmas-lights/","ll":[43.16359,-77.61484],"s":0},{"c":"walk","l":1,"n":"Lamberton Conservatory Holiday Show","a":"180 Reservoir Ave, Rochester (Highland Park)","t":"A warm greenhouse full of poinsettias and lights. Fridays and Sundays, 4-9 PM, through Jan 10, 2027. $2-4, under 6 free.","g":"https://rocdigest.com/lamberton-conservatory-holiday-show/","ll":[43.13239,-77.60796],"s":0},{"c":"walk","l":1,"n":"Christmas at RCCM Musical Light Show","a":"3177 Lyell Rd, Rochester (Gates)","t":"Tens of thousands of color-changing lights. Dec 11-13 and 16-23, 6-9 PM. Free, but reserve tickets ahead at rccm.org.","g":"https://rocdigest.com/christmas-lights/","ll":[43.1641,-77.71334],"s":0},{"c":"walk","l":1,"n":"Holiday Laser at Strasenburgh Planetarium","a":"657 East Ave, Rochester (RMSC)","t":"Indoor 45-minute laser show to holiday music, through Jan 3. Adults $14, kids 3-18 and seniors $12.","g":"https://rocdigest.com/christmas-lights/","ll":[43.15251,-77.58747],"s":0},{"c":"walk","l":1,"n":"Yuletide in the Country","a":"1410 Flint Hill Rd, Mumford (Genesee Country Village)","t":"Candle- and lantern-lit tours of seven decorated historic buildings. Dec 11-13 and 18-19. $35, sold online only.","g":"https://rocdigest.com/christmas-lights/","ll":[42.99595,-77.88361],"s":0},{"c":"walk","l":0,"n":"Poinsettias After Dark","a":"2655 South Park Ave, Buffalo (Buffalo Botanical Gardens)","t":"Lights through the glass conservatories. Select nights Dec 12-29, 5-9 PM. Adults $20, kids 12 and under free with a ticket.","g":"https://rocdigest.com/drive-thru-christmas-lights/","ll":[42.82786,-78.82387],"s":0},{"c":"house","l":1,"n":"Raggi Christmas Light Show (Buckskin Dr)","a":"Buckskin Dr &amp; Hunters Dr, Farmington","t":"20+ homes synced to 91.1 FM. Free, nightly through New Year's Eve from about 4:30 PM. Headlights off once you're in the neighborhood.","g":"https://rocdigest.com/drive-thru-christmas-lights/","ll":[42.96499,-77.36413],"s":0},{"c":"house","l":1,"n":"Golden Road Light Show","a":"Golden Rd (off Chestnut Ridge Rd), Chili","t":"42,000 lights synced to 20+ songs on 98.1 FM.","g":"https://rocdigest.com/christmas-lights/","ll":[43.11666,-77.75586],"s":1},{"c":"house","l":1,"n":"Orland Road Lights","a":"Orland Rd, East Irondequoit","t":"40,000 synced lights plus a seek-and-find for kids.","g":"https://rocdigest.com/christmas-lights/","ll":[43.20851,-77.55544],"s":1},{"c":"house","l":1,"n":"Garford Road Light Show","a":"Garford Rd, East Irondequoit","t":"Music on 106.9 FM. Santa night collects donations for Sunset House.","g":"https://rocdigest.com/christmas-lights/","ll":[43.21261,-77.55432],"s":1},{"c":"house","l":1,"n":"Bouckhart Avenue Walk-Through","a":"Bouckhart Ave, Irondequoit","t":"28,000 lights, a 20-foot reindeer and a Santa mailbox on a walkable path.","g":"https://rocdigest.com/christmas-lights/","ll":[43.20664,-77.57284],"s":1},{"c":"house","l":1,"n":"Heatherwood Road","a":"Heatherwood Rd, Fairport","t":"Neighborhood display synced to 96.9 FM.","g":"https://rocdigest.com/christmas-lights/","ll":[43.11393,-77.42879],"s":1},{"c":"house","l":1,"n":"Rahway, Dawson &amp; Winter Hazel","a":"Winter Hazel Ct area, Gates","t":"A whole neighborhood that goes all out. Some years there's hot cocoa on Winter Hazel Ct (bring cash).","g":"https://rocdigest.com/christmas-lights/","ll":[43.16696,-77.71185],"s":1}];
+var map=L.map('map',{scrollWheelZoom:false,zoomSnap:0.5});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors'}).addTo(map);
+map.on('focus',function(){map.scrollWheelZoom.enable();});
+map.on('blur',function(){map.scrollWheelZoom.disable();});
+var all=[],local=[];
+PTS.forEach(function(p){
+  var col=CATS[p.c].color;
+  var mk=L.circleMarker(p.ll,{radius:8,color:'#fff',weight:2,fillColor:col,fillOpacity:.95});
+  var h='<h3>'+p.n+'</h3><div class="addr">'+p.a+'</div><p>'+p.t+'</p>'+(p.s?'<div class="approx">Pin marks the street, not a specific house.</div>':'')+'<a class="guide" href="'+p.g+'" target="_blank">Full details on The ROC Digest &rsaquo;</a>';
+  mk.bindPopup(h,{maxWidth:260,autoPanPaddingTopLeft:[10,10],autoPanPaddingBottomRight:[10,40]});
+  mk.bindTooltip(p.n,{direction:'top',offset:[0,-6]});
+  mk.addTo(map);all.push(p.ll);if(p.l)local.push(p.ll);
+});
+var opt={padding:[36,36],maxZoom:14};
+function fit(pts){map.fitBounds(L.latLngBounds(pts),opt);}
+var Legend=L.Control.extend({options:{position:'topright'},onAdd:function(){
+  var d=L.DomUtil.create('div','roc-box roc-legend');
+  var items='';for(var k in CATS){var n=PTS.filter(function(p){return p.c===k}).length;items+='<span><i style="background:'+CATS[k].color+'"></i>'+CATS[k].label+' ('+n+')</span>';}
+  d.innerHTML='<h1>Rochester Christmas Lights 2026<button class="roc-toggle" type="button">Key</button></h1><div class="roc-items">'+items+'</div>'+(true?'<div class="roc-views"><button type="button" data-v="local" class="on">Rochester area</button><button type="button" data-v="all">+ Day trips</button></div>':'');
+  L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);
+  d.querySelector('.roc-toggle').onclick=function(){d.classList.toggle('open');};
+  var bs=d.querySelectorAll('.roc-views button');
+  for(var i=0;i<bs.length;i++){bs[i].onclick=function(){for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');this.classList.add('on');map.closePopup();cur=this.getAttribute('data-v')==='all'?all:local;fit(cur);};}
+  return d;
+}});
+map.addControl(new Legend());
+map.on('popupopen',function(){document.body.classList.add('pop');});
+map.on('popupclose',function(){document.body.classList.remove('pop');});
+fit(local);
+var cur=local,touched=false,rt;map.on('dragstart',function(){touched=true;});
+window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){map.invalidateSize();if(!touched&&!map._popup)fit(cur);},150);});
+})();
+</script>
+</body>
+</html>
