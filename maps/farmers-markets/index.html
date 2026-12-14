@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rochester Farmers Markets Map | The ROC Digest</title>
+<meta name="description" content="Interactive map of the Rochester Public Market and farmers markets around Rochester, NY from The ROC Digest.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
+html,body{height:100%;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2937;background:#e8eef4}
+#map{position:absolute;top:0;left:0;right:0;bottom:30px}
+.roc-credit{position:absolute;left:0;right:0;bottom:0;height:30px;line-height:30px;background:#1a3a5c;color:#fff;font-size:12.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;box-sizing:border-box;z-index:1000}
+.roc-credit a{color:#fff;text-decoration:none}
+.roc-credit a b{color:#e8b931}
+.roc-credit a:hover{text-decoration:underline}
+.roc-box{background:#fff;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.3);padding:8px 10px;font-size:12px;line-height:1.5}
+.roc-box h1{font-size:13px;margin:0 0 4px;color:#1a3a5c}
+.roc-legend span{display:block;white-space:nowrap}
+.roc-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.roc-views{margin-top:6px;display:flex;gap:4px}
+.roc-views button{flex:1;font:inherit;font-size:11.5px;border:1px solid #1a3a5c;background:#fff;color:#1a3a5c;border-radius:5px;padding:3px 6px;cursor:pointer}
+.roc-views button.on{background:#1a3a5c;color:#fff}
+.roc-toggle{display:none}
+body.pop .roc-legend{visibility:hidden}
+.leaflet-popup-content{margin:10px 12px;font-size:13px;line-height:1.45}
+.leaflet-popup-content h3{margin:0 0 3px;font-size:14.5px;color:#1a3a5c}
+.leaflet-popup-content .addr{color:#4b5563;font-size:12px;margin:0 0 6px}
+.leaflet-popup-content p{margin:0 0 6px}
+.leaflet-popup-content .approx{font-size:11px;color:#6b7280;font-style:italic}
+.leaflet-popup-content a.guide{display:inline-block;margin-top:2px;color:#1a3a5c;font-weight:600}
+@media (max-width:480px){
+  .roc-box{padding:6px 8px;font-size:11.5px}
+  .roc-legend .roc-items{display:none}
+  .roc-legend.open .roc-items{display:block}
+  .roc-toggle{display:inline-block;font:inherit;font-size:11px;border:0;background:none;color:#1a3a5c;text-decoration:underline;padding:0;margin-left:6px;cursor:pointer}
+  .roc-credit{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div id="map" role="region" aria-label="Rochester Farmers Markets map"></div>
+<div class="roc-credit"><a href="https://rocdigest.com/?utm_source=embed&amp;utm_medium=map" target="_blank">Map by <b>The ROC Digest</b> - Rochester's free weekly guide</a></div>
+<script>
+(function(){
+var CATS={"year":{"label":"Year-round","color":"#1a3a5c"},"season":{"label":"Seasonal","color":"#2e7d32"}};
+var PTS=[{"c":"year","l":1,"n":"Rochester Public Market","a":"280 N. Union St, Rochester","t":"Open since 1905, with 300+ vendors selling produce, meat, seafood, baked goods, flowers and global eats. Year-round, and Saturday mornings are the big day.","g":"https://rocdigest.com/farmers-markets/","ll":[43.16526,-77.58861],"s":0},{"c":"season","l":1,"n":"Brighton Farmers Market (winter)","a":"Market Barn, 1435 Westfall Rd, Rochester","t":"Winter season: Sundays 10 AM-1 PM, Nov 29, 2026 to Apr 18, 2027 (no market Dec 27 or Mar 28).","g":"https://rocdigest.com/farmers-markets/","ll":[43.11527,-77.58076],"s":0},{"c":"season","l":1,"n":"Brighton Farmers Market (summer)","a":"Golisano Institute, 150 Sawgrass Dr, Rochester (off Westfall Rd)","t":"Summer season home of the Brighton market, Sunday mornings from late April to late November.","g":"https://rocdigest.com/farmers-markets/","ll":[43.11377,-77.60378],"s":0},{"c":"season","l":1,"n":"Pittsford Farmers' Market","a":"Pittsford Colony Plaza, 3400 Monroe Ave, Pittsford","t":"Tuesdays and Saturdays, May to November. Fresh flowers, fruits and vegetables.","g":"https://rocdigest.com/farmers-markets/","ll":[43.10253,-77.53558],"s":0},{"c":"season","l":1,"n":"South Wedge Farmers Market","a":"357 Gregory St, Rochester (historic Odd Fellows Lodge)","t":"Friendly neighborhood market. Thursdays, from the third week of June to the second week of September.","g":"https://rocdigest.com/farmers-markets/","ll":[43.14243,-77.60225],"s":0}];
+var map=L.map('map',{scrollWheelZoom:false,zoomSnap:0.5});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors'}).addTo(map);
+map.on('focus',function(){map.scrollWheelZoom.enable();});
+map.on('blur',function(){map.scrollWheelZoom.disable();});
+var all=[],local=[];
+PTS.forEach(function(p){
+  var col=CATS[p.c].color;
+  var mk=L.circleMarker(p.ll,{radius:8,color:'#fff',weight:2,fillColor:col,fillOpacity:.95});
+  var h='<h3>'+p.n+'</h3><div class="addr">'+p.a+'</div><p>'+p.t+'</p>'+(p.s?'<div class="approx">Pin marks the street, not a specific house.</div>':'')+'<a class="guide" href="'+p.g+'" target="_blank">Full details on The ROC Digest &rsaquo;</a>';
+  mk.bindPopup(h,{maxWidth:260,autoPanPaddingTopLeft:[10,10],autoPanPaddingBottomRight:[10,40]});
+  mk.bindTooltip(p.n,{direction:'top',offset:[0,-6]});
+  mk.addTo(map);all.push(p.ll);if(p.l)local.push(p.ll);
+});
+var opt={padding:[36,36],maxZoom:14};
+function fit(pts){map.fitBounds(L.latLngBounds(pts),opt);}
+var Legend=L.Control.extend({options:{position:'topright'},onAdd:function(){
+  var d=L.DomUtil.create('div','roc-box roc-legend');
+  var items='';for(var k in CATS){var n=PTS.filter(function(p){return p.c===k}).length;items+='<span><i style="background:'+CATS[k].color+'"></i>'+CATS[k].label+' ('+n+')</span>';}
+  d.innerHTML='<h1>Rochester Farmers Markets<button class="roc-toggle" type="button">Key</button></h1><div class="roc-items">'+items+'</div>'+(false?'<div class="roc-views"><button type="button" data-v="local" class="on">Rochester area</button><button type="button" data-v="all">+ Day trips</button></div>':'');
+  L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);
+  d.querySelector('.roc-toggle').onclick=function(){d.classList.toggle('open');};
+  var bs=d.querySelectorAll('.roc-views button');
+  for(var i=0;i<bs.length;i++){bs[i].onclick=function(){for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');this.classList.add('on');map.closePopup();cur=this.getAttribute('data-v')==='all'?all:local;fit(cur);};}
+  return d;
+}});
+map.addControl(new Legend());
+map.on('popupopen',function(){document.body.classList.add('pop');});
+map.on('popupclose',function(){document.body.classList.remove('pop');});
+fit(local);
+var cur=local,touched=false,rt;map.on('dragstart',function(){touched=true;});
+window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){map.invalidateSize();if(!touched&&!map._popup)fit(cur);},150);});
+})();
+</script>
+</body>
+</html>
