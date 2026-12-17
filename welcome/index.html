@@ -47,7 +47,9 @@
     var d = e.data || {};
     if (d.type === 'beehiiv:submitted') {
       gtag('event', 'sign_up', { method: 'beehiiv_newsletter', page_path: location.pathname });
-      if (location.pathname.indexOf('/welcome') !== 0) { setTimeout(function(){ window.location.href = '/welcome/'; }, 400); }
+      var rocNow = Date.now();
+      if (location.pathname.indexOf('/welcome') !== 0) { try { sessionStorage.setItem('roc_lead', String(rocNow)); } catch (_) {} setTimeout(function(){ window.location.href = '/welcome/'; }, 400); }
+      else if (window.fbq) { fbq('track', 'Lead', {content_name: 'ROC Digest signup'}, {eventID: 'lead-' + rocNow}); }
     }
   });
 </script>
@@ -63,7 +65,8 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1689246706183877');
 fbq('track', 'PageView');
-fbq('track', 'Lead', {content_name: 'ROC Digest signup'});
+// Count a Lead only once, right after a real form submit (flag set by the signup handler), not on every /welcome/ load.
+try { var rocT = +sessionStorage.getItem('roc_lead'); if (rocT && Date.now() - rocT < 600000) { sessionStorage.removeItem('roc_lead'); fbq('track', 'Lead', {content_name: 'ROC Digest signup'}, {eventID: 'lead-' + rocT}); } } catch (_) {}
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1689246706183877&amp;ev=PageView&amp;noscript=1"/></noscript>
