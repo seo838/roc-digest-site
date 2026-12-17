@@ -54,7 +54,9 @@
     var d = e.data || {};
     if (d.type === 'beehiiv:submitted') {
       gtag('event', 'sign_up', { method: 'beehiiv_newsletter', page_path: location.pathname });
-      if (location.pathname.indexOf('/welcome') !== 0) { setTimeout(function(){ window.location.href = '/welcome/'; }, 400); }
+      var rocNow = Date.now();
+      if (location.pathname.indexOf('/welcome') !== 0) { try { sessionStorage.setItem('roc_lead', String(rocNow)); } catch (_) {} setTimeout(function(){ window.location.href = '/welcome/'; }, 400); }
+      else if (window.fbq) { fbq('track', 'Lead', {content_name: 'ROC Digest signup'}, {eventID: 'lead-' + rocNow}); }
     }
   });
 </script>
