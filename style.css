@@ -482,3 +482,6 @@ iframe[src*="subscribe-forms.beehiiv.com"] {
 .our-experience .exp-biz { font-weight: 700; color: var(--navy); }
 .exp-placeholder { background: #fff3cd; border: 1px dashed #c9a227; padding: 10px 12px; border-radius: 6px; font-style: italic; }
 .others-list li { margin-bottom: 10px; }
+
+.sub-proof{font-weight:600;font-size:15px;margin:6px 0 12px;opacity:.95}
+.sub-proof strong{color:var(--gold,#e8b931)}
